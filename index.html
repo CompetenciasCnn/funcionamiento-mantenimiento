@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10223a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comp. FyM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Competencias de Funcionamiento y Mantenimiento</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7fa;--card:#fff;--ink:#10223a;--mute:#5a6b80;--line:#d9e1ea;--sky:#4fb3e8;--deep:#10223a;--org:#ff7a1a;--ok:#1f8a4c;--bad:#c0392b;--warn:#b7791f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
+.bar{max-width:1240px;margin:auto;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{font-size:19px;margin-inline-end:auto}
+.bar h1 span{color:var(--sky)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:#cfe2f3;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--sky);color:#0b1726}
+#net{font-size:13px;color:#cfe2f3;width:100%;text-align:end}
+@media(max-width:700px){header{position:static}.sticky{top:0!important}nav a{padding:8px 10px;font-size:15px}}
+#banner{display:none;padding:10px 16px;font-weight:600;text-align:center;color:#fff}
+#banner.on{display:block}
+main{max-width:1240px;margin:auto;padding:18px 14px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+.f input,.f select,.f textarea,.in{font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{resize:vertical}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--org);border-color:var(--org);color:#fff}
+.btn.sky{background:var(--sky);border-color:var(--sky);color:#0b1726}
+.btn.dan{color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute)}.small{font-size:13px}
+.hide{display:none!important}
+#toast{position:fixed;inset-inline:0;bottom:calc(18px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tbody tr[data-open],tbody tr[data-tec]{cursor:pointer}
+tbody tr[data-open]:hover,tbody tr[data-tec]:hover{background:#eef4f9}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);flex-wrap:wrap;text-align:start;width:100%}
+.item .t{font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<h1>Competencias <span>de Funcionamiento y Mantenimiento</span></h1>
+<nav>
+<a href="#inicio" data-v="inicio">Inicio</a>
+<a href="#evaluar" data-v="evaluar">Evaluar</a>
+<a href="#dashboard" data-v="dashboard">Dashboard</a>
+<a href="#historial" data-v="historial">Historial</a>
+<a href="#tecnicos" data-v="tecnicos">Técnicos</a>
+<a href="#ajustes" data-v="ajustes">Ajustes</a>
+</nav>
+<span id="net">Iniciando…</span>
+</div></header>
+<div id="banner"></div>
+
+<main>
+<!-- INICIO -->
+<style>
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.start{background:var(--deep);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.start h2{font-size:32px}
+.start .f{color:#bcd3e8}
+.start .f select,.start .f input{background:#0b1726;color:#fff;border-color:#2b4868}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:30px;line-height:1}
+</style>
+<section id="v-inicio">
+<div class="hero">
+<div class="start">
+<h2>Nueva evaluación</h2>
+<div class="grid">
+<label class="f">Equipo (modelo)<select id="s-eq"></select></label>
+<label class="f">Nivel<select id="s-lv"></select></label>
+</div>
+<label class="f">Evaluación<select id="s-ev"></select></label>
+<div class="grid">
+<label class="f">Técnico<select id="s-tec"></select></label>
+<label class="f">Evaluador<select id="s-eva"></select></label>
+</div>
+<p id="s-msg" class="small" style="color:#ffb27a;margin:0"></p>
+<div class="row"><button class="btn pri" id="s-go">Comenzar evaluación</button></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="stats">
+<div class="stat"><b id="k-tot">0</b><span class="mute small">Evaluaciones cerradas</span></div>
+<div class="stat"><b id="k-pen">0</b><span class="mute small">Pendientes de envío</span></div>
+<div class="stat"><b id="k-bor">0</b><span class="mute small">Borradores en este equipo</span></div>
+<div class="stat"><b id="k-tec">0</b><span class="mute small">Técnicos</span></div>
+</div>
+<div class="card"><h3 style="font-size:18px;margin-bottom:10px">Borradores para continuar</h3><div id="drafts" class="list"></div>
+<p class="small mute" style="margin:10px 0 0">Los borradores se guardan solo en este dispositivo. Al cerrar la evaluación se envía a la hoja de la faena.</p></div>
+</div>
+</div>
+</section>
+
+<!-- EVALUAR -->
+<style>
+.evhead{background:var(--deep);color:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.evhead h2{font-size:26px}
+.evhead .meta{color:#bcd3e8;font-size:14px}
+.sticky{position:sticky;top:96px;z-index:4;background:var(--bg);padding:8px 0}
+.sum{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.sum b{font-size:22px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.q.crit{border-inline-start:6px solid var(--org)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{font-size:22px;font-weight:700;color:var(--sky);flex:none;width:30px}
+.qt{font-size:17px;font-weight:500}
+.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.tag.c{background:var(--org);color:#fff;border-color:var(--org)}
+.sc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:460px}
+.sc button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:700}
+.sc button[aria-pressed=true][data-s="0"],.sc button[aria-pressed=true][data-s="1"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.sc button[aria-pressed=true][data-s="2"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.sc button[aria-pressed=true][data-s="3"],.sc button[aria-pressed=true][data-s="4"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.sc button[aria-pressed=true][data-s="P"]{background:var(--mute);border-color:var(--mute);color:#fff}
+.guide{background:#eaf6fd;border-radius:12px;padding:12px 14px;font-size:15px}
+.guide .r{font-size:13px;color:var(--mute);font-style:italic;margin-top:6px}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pad{border:2px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;width:100%;height:170px;display:block}
+.sigimg{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#0b1726}
+.locked .sc button,.locked .seg button{pointer-events:none}
+</style>
+<section id="v-evaluar" class="hide">
+<div id="e-empty" class="card"><h2 style="font-size:22px">No hay una evaluación abierta</h2><p class="mute">Comienza una desde Inicio o abre un borrador o una evaluación del historial.</p><a class="btn sky" href="#inicio" style="display:inline-flex;align-items:center;text-decoration:none">Ir a Inicio</a></div>
+<div id="e-form" class="hide" style="display:flex;flex-direction:column;gap:16px">
+<div class="evhead"><span class="meta" id="e-kick"></span><h2 id="e-title"></h2><span class="meta" id="e-base"></span></div>
+<div class="card">
+<div class="grid">
+<label class="f">Técnico<select id="f-tec"></select></label>
+<label class="f">Turno<select id="f-turno"></select></label>
+<label class="f">Evaluador<select id="f-eva"></select></label>
+<label class="f">Fecha<input type="date" id="f-fecha"></label>
+<label class="f">Equipo / N° interno<input id="f-unidad" placeholder="Ej. CAEX 12"></label>
+<label class="f">Horómetro<input id="f-hor" inputmode="numeric"></label>
+<label class="f">MP<select id="f-mp"><option value="">—</option><option>250 h</option><option>500 h</option><option>1.000 h</option><option>2.000 h</option><option>4.000 h</option><option>No aplica</option></select></label>
+<label class="f">Modalidad<select id="f-mod"><option value="">—</option><option>Teórica</option><option>Práctica</option><option>Caso</option><option>Mixta</option></select></label>
+</div>
+<p class="small mute" style="margin:12px 0 0">Folio <b id="f-folio"></b> · Intento <b id="f-int"></b> · Estado <b id="f-estado"></b></p>
+</div>
+<div class="sticky"><div class="sum">
+<span><b id="m-pts">0</b><span class="mute"> / 40</span></span>
+<span><b id="m-ev">0</b><span class="mute"> / 10 evaluadas</span></span>
+<span><b id="m-br">0</b><span class="mute"> brechas</span></span>
+<span id="m-res" class="pill">Pendiente</span>
+<label class="row small" style="margin-inline-start:auto;gap:8px;font-weight:600"><input type="checkbox" id="g-all" style="width:22px;height:22px"> Mostrar guía</label>
+</div></div>
+<p class="small mute" style="margin:0">Escala: 0 desconoce · 1 requiere guía permanente · 2 requiere apoyo · 3 correcto y autónomo · 4 correcto, fundamenta y analiza · P pendiente (sin oportunidad; no suma ni cuenta como evaluada). Borde naranja = pregunta crítica de seguridad: nota 0 o 1 deja la seguridad No conforme.</p>
+<p id="e-anchor" class="small" style="color:#1d6fa5;font-weight:600;margin:-6px 0 0"></p>
+<div id="e-qs" style="display:flex;flex-direction:column;gap:12px"></div>
+<div class="card" style="display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:20px">Cierre</h3>
+<div><div class="small mute" style="font-weight:600;margin-bottom:6px">Seguridad</div>
+<div class="seg" id="f-seg"><button data-v="Conforme">Conforme</button><button data-v="No conforme">No conforme</button><button data-v="Pendiente">Pendiente</button></div>
+<p id="seg-auto" class="small bad hide" style="margin:6px 0 0;font-weight:600">Una pregunta crítica tiene nota 0 o 1: la seguridad queda No conforme.</p></div>
+<label class="f">Brecha / compromiso<textarea id="f-comp" rows="3" placeholder="Brechas detectadas y compromiso de capacitación"></textarea></label>
+<div class="grid"><label class="f">Fecha de reevaluación<input type="date" id="f-reev"></label><label class="f">Observación general<input id="f-obs"></label></div>
+<div class="sig">
+<div><div class="row" style="justify-content:space-between"><b>Firma del técnico</b><button class="btn small" data-clear="tec">Borrar</button></div><canvas class="pad" id="sig-tec"></canvas><img class="sigimg hide" id="img-tec" alt="Firma del técnico"></div>
+<div><div class="row" style="justify-content:space-between"><b>Firma del evaluador</b><button class="btn small" data-clear="eva">Borrar</button></div><canvas class="pad" id="sig-eva"></canvas><img class="sigimg hide" id="img-eva" alt="Firma del evaluador"></div>
+</div>
+<p id="close-msg" class="small warn" style="font-weight:600;margin:0"></p>
+<div class="row">
+<button class="btn pri" id="b-close">Cerrar, firmar y enviar</button>
+<button class="btn sky hide" id="b-pdf">Descargar PDF</button>
+<button class="btn dan" id="b-del">Eliminar borrador</button>
+<span id="save-st" class="small mute"></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<style>
+.dtop{background:var(--deep);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.dtop h2{font-size:28px}
+.dtop .f{color:#bcd3e8}.dtop .f select,.dtop .f input{background:#0b1726;color:#fff;border-color:#2b4868}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kc{background:#0b1726;border-radius:14px;padding:12px 14px}
+.kc .l{font-size:13px;color:#bcd3e8}
+.kc .v{display:flex;gap:12px;align-items:baseline;margin-top:6px;flex-wrap:wrap}
+.kc .v span{font-size:22px;font-weight:700}
+.kc .v small{font-size:11px;color:#bcd3e8;margin-inline-start:2px}
+.dg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:16px}
+.dg h3{font-size:18px;margin-bottom:4px}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bt{display:flex;flex-direction:column;gap:2px}
+.bt i{display:block;height:11px;border-radius:6px;min-width:2px}
+.bt em{font-style:normal;font-size:12px;color:var(--mute)}
+.leg{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+.leg b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:4px}
+.heat td{text-align:center;font-weight:600}
+.heat td:first-child{text-align:start;font-weight:400}
+</style>
+<section id="v-dashboard" class="hide">
+<div class="dtop">
+<div class="row" style="justify-content:space-between;align-items:flex-end">
+<h2 id="d-title">Avance y brechas por turno</h2>
+<div class="row"><label class="f">Equipo<select id="d-eq"></select></label><label class="f">Desde<input type="date" id="d-from"></label><label class="f">Hasta<input type="date" id="d-to"></label></div>
+</div>
+<div class="leg" id="d-leg" style="color:#bcd3e8"></div>
+<div class="kp" id="d-kpi"></div>
+</div>
+<div class="dg">
+<div class="card"><h3>Avance del programa</h3><p class="small mute" style="margin:0">EV aprobadas sobre programadas según nivel objetivo.</p><div class="bars" id="d-av"></div></div>
+<div class="card"><h3>% de logro por nivel</h3><div class="bars" id="d-niv"></div></div>
+<div class="card"><h3>Brechas</h3><p class="small mute" style="margin:0">Detectadas en el primer intento, abiertas en el último; cerradas = detectadas − abiertas.</p><div class="bars" id="d-br"></div></div>
+<div class="card"><h3>Técnicos por nivel certificado</h3><div class="bars" id="d-cert"></div></div>
+<div class="card"><h3>Evaluaciones cerradas por mes</h3><div class="bars" id="d-mes"></div></div>
+<div class="card"><h3>Preguntas con más brechas abiertas</h3><div class="scroll"><table class="stack"><thead id="d-top-h"></thead><tbody id="d-top"></tbody></table></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3 style="font-size:18px">Mapa por evaluación: % de logro</h3><p class="small mute" id="d-heat-n" style="margin:0 0 8px"></p><div class="scroll"><table class="heat"><thead id="d-heat-h"></thead><tbody id="d-heat"></tbody></table></div></div>
+<div class="card" style="margin-top:16px"><h3 style="font-size:18px">Técnicos</h3><div class="scroll"><table class="stack"><thead><tr><th>Técnico</th><th>Turno</th><th>Equipo</th><th>Nivel obj.</th><th>Aprobadas / programadas</th><th>% logro</th><th>Brechas abiertas</th><th>Nivel certificado</th></tr></thead><tbody id="d-tec"></tbody></table></div></div>
+</section>
+
+<!-- HISTORIAL -->
+<section id="v-historial" class="hide">
+<h2 style="font-size:28px;margin-bottom:14px">Historial</h2>
+<div class="card" style="display:flex;flex-direction:column;gap:14px">
+<div class="grid">
+<label class="f">Buscar<input id="h-q" placeholder="Técnico, folio, EV…"></label>
+<label class="f">Equipo<select id="h-eq"></select></label>
+<label class="f">Turno<select id="h-tu"></select></label>
+<label class="f">Resultado<select id="h-st"><option value="">Todos</option><option>Aprobado</option><option>Reprobado</option><option>Pendiente</option><option value="envio">Pendientes de envío</option></select></label>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Técnico</th><th>Turno</th><th>Equipo</th><th>EV</th><th>Int.</th><th>Puntaje</th><th>Seguridad</th><th>Resultado</th></tr></thead><tbody id="h-body"></tbody></table></div>
+<p id="h-count" class="small mute" style="margin:0"></p>
+<div class="row"><button class="btn" id="x-go">Descargar Excel de lo filtrado</button><span id="x-st" class="small mute"></span></div>
+</div>
+</section>
+
+<!-- TECNICOS -->
+<section id="v-tecnicos" class="hide">
+<h2 style="font-size:28px;margin-bottom:14px">Técnicos y evaluadores</h2>
+<div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:20px">Técnicos</h3>
+<div class="grid">
+<label class="f">ID<input id="t-id" placeholder="Ej. T33 o N° de ficha"></label>
+<label class="f">Nombre<input id="t-nom"></label>
+<label class="f">Turno<select id="t-tu"></select></label>
+<label class="f">Especialidad<select id="t-esp"><option>Mecánico</option><option>Eléctrico</option><option>Mecánico líder</option><option>Otro</option></select></label>
+<label class="f">Equipo principal<select id="t-eq"></select></label>
+<label class="f">Nivel objetivo<select id="t-niv"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label class="f">Activo<select id="t-act"><option value="1">Sí</option><option value="0">No (dado de baja)</option></select></label>
+</div>
+<div class="row"><button class="btn pri" id="t-add">Guardar técnico</button><button class="btn" id="t-new">Limpiar</button></div>
+<details><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Cargar varios de una vez</summary>
+<p class="small mute">Una línea por técnico: ID; Nombre; Turno; Especialidad; Equipo principal; Nivel objetivo. Se puede copiar desde Excel.</p>
+<textarea id="t-bulk" rows="5" class="in"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="t-bulk-go">Agregar lista</button></div>
+</details>
+<div class="grid"><input id="t-filter" class="in" placeholder="Filtrar técnicos"><select id="t-ftu" class="in"></select></div>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Nombre</th><th>Turno</th><th>Especialidad</th><th>Equipo</th><th>Nivel obj.</th><th>Evaluaciones</th></tr></thead><tbody id="t-body"></tbody></table></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:20px">Evaluadores</h3>
+<div class="grid"><label class="f">Nombre<input id="v-nom"></label><label class="f">Cargo<input id="v-car" placeholder="Especialista, supervisor…"></label><label class="f">Turno<select id="v-tu"></select></label></div>
+<div class="row"><button class="btn pri" id="v-add">Agregar evaluador</button></div>
+<div id="v-list" class="list"></div>
+</div>
+</div>
+</section>
+
+<!-- AJUSTES -->
+<section id="v-ajustes" class="hide">
+<h2 style="font-size:28px;margin-bottom:14px">Ajustes</h2>
+<div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:20px">Conexión con la hoja de la faena</h3>
+<label class="f">Dirección del servidor (URL que termina en /exec)<input id="a-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+<label class="f">PIN de la faena<input id="a-pin" inputmode="numeric" autocomplete="off"></label>
+<label class="f">Nombre de este dispositivo<input id="a-dev" placeholder="Ej. Tablet especialista turno B"></label>
+<div class="row"><button class="btn pri" id="a-save">Guardar y probar conexión</button><span id="a-st" class="small mute"></span></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:20px">Este dispositivo</h3>
+<label class="f">Mostrar técnicos de<select id="a-filtro"></select></label>
+<p class="small mute" style="margin:0">Sirve para que el especialista de cada turno vea solo a sus técnicos al evaluar. No borra a los demás.</p>
+<div class="row"><button class="btn" id="a-sync">Sincronizar ahora</button><button class="btn" id="a-backup">Descargar respaldo completo (Excel)</button></div>
+<p class="small mute" style="margin:0" id="a-info"></p>
+</div>
+</div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="lib/jspdf.umd.min.js" defer></script>
+<script src="lib/jspdf.plugin.autotable.min.js" defer></script>
+<script src="lib/xlsx.full.min.js" defer></script>
+<script>
+{
+const APP_VERSION = '1.0.0';
+const MODULO = 'FyM'; // Funcionamiento y Mantenimiento. Otros módulos: AyT (Ajuste y Testeo), DIAG (Diagnóstico)
+const APP_NOMBRE = 'Competencias de Funcionamiento y Mantenimiento';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const fmtD = s => s ? String(s).slice(0, 10).split('-').reverse().join('-') : '';
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2800); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(MODULO + '_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(MODULO + '_' + k, JSON.stringify(v)); return true; } catch { toast('Memoria del dispositivo llena: sincroniza o descarga un respaldo'); return false; } }
+};
+const COLORS = ['#2e86c1', '#ff7a1a', '#1f8a4c', '#8e44ad', '#c0392b', '#7f8c8d'];
+
+let BANK = null;
+let settings = LS.get('settings', { url: '', pin: '', dev: '', filtro: '' });
+let cache = LS.get('cache', { config: { FAENA: '', TURNOS: 'A1,A2,B1,B2', UMBRAL: 32 }, tecnicos: [], evaluadores: [], evaluaciones: [], ts: 0 });
+let outbox = LS.get('outbox', []);      // [{type, data, ts}]
+let drafts = LS.get('drafts', {});      // id -> eval
+let cur = null, syncing = false, online = false;
+
+const TURNOS = () => String(cache.config.TURNOS || 'A1,A2').split(',').map(s => s.trim()).filter(Boolean);
+const UMBRAL = () => Number(cache.config.UMBRAL) || 32;
+const tecs = () => { const m = new Map(cache.tecnicos.map(t => [t._id, t])); outbox.filter(o => o.type === 'tecnico').forEach(o => m.set(o.data._id, o.data)); return m; };
+const evas = () => { const m = new Map(cache.evaluadores.filter(v => v.activo !== false).map(v => [v._id, v])); outbox.filter(o => o.type === 'evaluador').forEach(o => o.data.activo === false ? m.delete(o.data._id) : m.set(o.data._id, o.data)); return m; };
+const allEvals = () => { const m = new Map(cache.evaluaciones.map(e => [e._id, e])); outbox.filter(o => o.type === 'evaluacion').forEach(o => m.set(o.data._id, { ...o.data, _pendiente: true })); return [...m.values()]; };
+
+/* ---------- cálculo ---------- */
+const evDef = e => BANK?.[e.equipo]?.[e.nivel]?.e.find(x => x.c === e.ev);
+function calc(e) {
+  const ev = evDef(e);
+  const nums = (e.notas || []).filter(n => typeof n === 'number');
+  const pts = nums.reduce((a, b) => a + b, 0), evaluadas = nums.length;
+  const respondidas = (e.notas || []).filter(n => n !== null && n !== undefined && n !== '').length;
+  const brechas = nums.filter(n => n <= 2).length;
+  const autoNC = ev ? ev.q.some((q, i) => q[1] && typeof e.notas[i] === 'number' && e.notas[i] <= 1) : false;
+  const seg = autoNC ? 'No conforme' : (e.seguridad || '');
+  let res;
+  if (seg === 'No conforme') res = 'Reprobado';
+  else if (pts >= UMBRAL() && seg === 'Conforme') res = 'Aprobado';
+  else if (evaluadas < 10 || seg !== 'Conforme') res = 'Pendiente';
+  else res = 'Reprobado';
+  return { pts, evaluadas, respondidas, brechas, autoNC, seg, res, pct: Math.round(pts / 40 * 100) };
+}
+const resClass = r => r === 'Aprobado' ? 'ok' : r === 'Reprobado' ? 'bad' : 'warn';
+
+/* ---------- servidor ---------- */
+async function api(action, payload = {}) {
+  if (!settings.url) throw new Error('Falta configurar la conexión (Ajustes)');
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const r = await fetch(settings.url, { method: 'POST', body: JSON.stringify({ action, pin: settings.pin, dispositivo: settings.dev, ...payload }), signal: ctrl.signal, redirect: 'follow' });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Error del servidor');
+    return j;
+  } finally { clearTimeout(t); }
+}
+async function sync(manual) {
+  if (syncing) return; syncing = true; status('Sincronizando…');
+  try {
+    while (outbox.length) {
+      const o = outbox[0];
+      await api(o.type, { data: o.data });
+      outbox.shift(); LS.set('outbox', outbox);
+    }
+    const j = await api('datos');
+    cache = { ...j.datos, ts: Date.now() }; LS.set('cache', cache);
+    online = true; status(); if (manual) toast('Sincronizado');
+  } catch (err) {
+    online = false;
+    status(settings.url ? 'Sin conexión: se enviará después' : 'Falta configurar la conexión', err.message);
+    if (manual) toast('No se pudo sincronizar: ' + err.message);
+  } finally { syncing = false; refresh(); }
+}
+function queue(type, data) { outbox = outbox.filter(o => !(o.type === type && o.data._id === data._id)); outbox.push({ type, data, ts: Date.now() }); LS.set('outbox', outbox); sync(); }
+function status(msg, detail) {
+  const b = $('banner');
+  const pend = outbox.length;
+  if (!settings.url) { b.className = 'on'; b.style.background = '#b7791f'; b.textContent = 'Configura la conexión con la hoja de la faena en Ajustes para que las evaluaciones queden guardadas.'; }
+  else if (pend) { b.className = 'on'; b.style.background = '#c0392b'; b.textContent = `${pend} ${pend === 1 ? 'registro pendiente' : 'registros pendientes'} de envío. Se enviarán solos al haber señal; no borres los datos del navegador.`; }
+  else b.className = '';
+  const last = cache.ts ? new Date(cache.ts).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'nunca';
+  $('net').textContent = (msg || (online ? 'En línea' : 'Sin conexión')) + ` · actualizado ${last}` + (cache.config.FAENA ? ' · ' + cache.config.FAENA : '');
+  $('a-info').textContent = `Versión ${APP_VERSION}. Pendientes de envío: ${pend}. ` + (detail ? 'Último error: ' + detail : '');
+}
+
+/* ---------- navegación ---------- */
+const views = ['inicio', 'evaluar', 'dashboard', 'historial', 'tecnicos', 'ajustes'];
+function route() {
+  let v = location.hash.slice(1); if (!views.includes(v)) v = 'inicio';
+  views.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (v === 'evaluar') { $('e-empty').classList.toggle('hide', !!cur); $('e-form').classList.toggle('hide', !cur); if (cur) requestAnimationFrame(sizePads); }
+  render(v); window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+function render(v) {
+  v = v || location.hash.slice(1) || 'inicio';
+  if (v === 'inicio') renderHome();
+  if (v === 'historial') renderHist();
+  if (v === 'tecnicos') renderTec();
+  if (v === 'dashboard') renderDash();
+}
+function refresh() { fillSelects(); render(); status(online ? '' : undefined); }
+
+/* ---------- selects ---------- */
+const opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(t)}</option>`;
+const filtroOk = t => !settings.filtro || String(t.turno || '').startsWith(settings.filtro);
+function tecOptions(sel) {
+  const arr = [...tecs().values()].filter(t => t.activo !== false && (filtroOk(t) || t._id === sel)).sort((a, b) => a.nombre.localeCompare(b.nombre));
+  return opt('', arr.length ? 'Selecciona técnico' : 'Registra técnicos primero') + arr.map(t => opt(t._id, `${t.nombre} · ${t.id} · ${t.turno}`, t._id === sel)).join('');
+}
+function evaOptions(sel) {
+  const arr = [...evas().values()].sort((a, b) => a.nombre.localeCompare(b.nombre));
+  return opt('', arr.length ? 'Selecciona evaluador' : 'Registra evaluadores primero') + arr.map(v => opt(v._id, v.nombre + (v.cargo ? ' · ' + v.cargo : ''), v._id === sel)).join('');
+}
+function fillSelects() {
+  if (!BANK) return;
+  const eqs = Object.keys(BANK).sort();
+  const keep = id => $(id).value;
+  const pe = keep('s-eq') || LS.get('eq', eqs[0]);
+  $('s-eq').innerHTML = eqs.map(e => opt(e, e, e === pe)).join(''); fillLv();
+  $('s-tec').innerHTML = tecOptions(keep('s-tec')); $('s-eva').innerHTML = evaOptions(keep('s-eva') || LS.get('eva', ''));
+  [['h-eq', 'Todos'], ['d-eq', 'Toda la flota'], ['t-eq', '—']].forEach(([id, l]) => { const k = keep(id) || (id === 'd-eq' ? LS.get('deq', '') : ''); $(id).innerHTML = opt('', l) + eqs.map(e => opt(e, e, e === k)).join(''); });
+  const T = TURNOS();
+  [['h-tu', 'Todos'], ['t-ftu', 'Todos los turnos']].forEach(([id, l]) => { const k = keep(id); $(id).innerHTML = opt('', l) + T.map(t => opt(t, t, t === k)).join(''); });
+  [['t-tu'], ['v-tu'], ['f-turno']].forEach(([id]) => { const k = keep(id); $(id).innerHTML = (id === 'f-turno' ? opt('', '—') : '') + T.map(t => opt(t, t, t === k)).join(''); });
+  const pref = [...new Set(T.map(t => t[0]))];
+  $('a-filtro').innerHTML = opt('', 'Todos los turnos') + pref.map(p => opt(p, 'Turno ' + p + ' (' + T.filter(t => t[0] === p).join(', ') + ')', settings.filtro === p)).join('');
+}
+function fillLv() { const eq = $('s-eq').value, lv = $('s-lv').value || '1'; $('s-lv').innerHTML = Object.keys(BANK[eq]).sort().map(l => opt(l, 'Nivel ' + l, l === lv)).join(''); fillEv(); }
+function fillEv() { const L = BANK[$('s-eq').value][$('s-lv').value]; $('s-ev').innerHTML = L.e.map(e => opt(e.c, `${e.c} · ${e.n}`)).join(''); }
+$('s-eq').addEventListener('change', () => { LS.set('eq', $('s-eq').value); fillLv(); });
+$('s-lv').addEventListener('change', fillEv);
+$('s-eva').addEventListener('change', () => LS.set('eva', $('s-eva').value));
+
+/* ---------- inicio ---------- */
+function renderHome() {
+  const all = allEvals();
+  $('k-tot').textContent = all.filter(e => e.estado === 'cerrada').length;
+  $('k-pen').textContent = outbox.length;
+  const ds = Object.values(drafts).sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0));
+  $('k-bor').textContent = ds.length; $('k-tec').textContent = [...tecs().values()].filter(t => t.activo !== false).length;
+  const T = tecs();
+  $('drafts').innerHTML = ds.length ? ds.slice(0, 10).map(e => `<button class="item" data-draft="${esc(e._id)}"><span><span class="t">${esc(T.get(e.tecnico)?.nombre || 'Sin técnico')}</span><br><span class="small mute">${esc(e.equipo)} · ${esc(e.ev)} ${esc(e.evNombre)} · ${esc(fmtD(e.fecha))}</span></span><span class="small mute">${calc(e).respondidas}/10</span></button>`).join('') : '<p class="mute small" style="margin:0">No hay borradores.</p>';
+}
+document.addEventListener('click', ev => {
+  const d = ev.target.closest('[data-draft]'); if (d) { cur = structuredClone(drafts[d.dataset.draft]); buildForm(); location.hash = 'evaluar'; route(); return; }
+  const o = ev.target.closest('[data-open]'); if (o) { const e = allEvals().find(x => x._id === o.dataset.open); if (e) { cur = structuredClone(e); buildForm(); location.hash = 'evaluar'; route(); } }
+});
+$('s-go').addEventListener('click', () => {
+  const tec = $('s-tec').value, eva = $('s-eva').value;
+  if (!tec || !eva) { $('s-msg').textContent = 'Selecciona técnico y evaluador. Si no aparecen, regístralos en la pestaña Técnicos.'; return; }
+  $('s-msg').textContent = '';
+  const equipo = $('s-eq').value, nivel = $('s-lv').value, evc = $('s-ev').value;
+  const d = BANK[equipo][nivel].e.find(x => x.c === evc), t = tecs().get(tec);
+  const prev = allEvals().filter(e => e.tecnico === tec && e.equipo === equipo && e.ev === evc && e.estado === 'cerrada').length;
+  const fecha = today();
+  cur = { _id: uid(), folio: `${equipo}-${evc}-${String(t.id || '').replace(/\s/g, '')}-${fecha.replace(/-/g, '')}-${String(Date.now()).slice(-4)}`,
+    estado: 'borrador', equipo, nivel, ev: evc, evNombre: d.n, tecnico: tec, turno: t.turno || '', evaluador: eva,
+    fecha, unidad: '', horometro: '', mp: '', modalidad: '', intento: prev + 1, notas: Array(10).fill(null), obs: Array(10).fill(''),
+    seguridad: '', compromiso: '', reeval: '', obsGeneral: '', firmaTec: '', firmaEva: '', creado: Date.now(), actualizado: Date.now() };
+  saveDraft(); buildForm(); location.hash = 'evaluar'; route();
+});
+
+/* ---------- formulario ---------- */
+function saveDraft() { if (!cur || cur.estado === 'cerrada') return; cur.actualizado = Date.now(); drafts[cur._id] = cur; if (LS.set('drafts', drafts)) $('save-st').textContent = 'Borrador guardado en este dispositivo ' + new Date().toLocaleTimeString().slice(0, 5); }
+let dT = null; const touch = () => { updSum(); clearTimeout(dT); dT = setTimeout(saveDraft, 600); };
+function buildForm() {
+  const e = cur, d = evDef(e), locked = e.estado === 'cerrada';
+  $('e-form').classList.toggle('locked', locked);
+  $('e-kick').textContent = `${e.equipo} · Nivel ${e.nivel}`; $('e-title').textContent = `${e.ev} | ${e.evNombre}`;
+  $('e-base').textContent = d?.b ? 'Base: ' + d.b : ''; $('e-anchor').textContent = BANK[e.equipo][e.nivel].a || '';
+  $('f-tec').innerHTML = tecOptions(e.tecnico); $('f-eva').innerHTML = evaOptions(e.evaluador);
+  if (e.evaluador && !evas().has(e.evaluador)) $('f-eva').innerHTML += opt(e.evaluador, e.evaNombre || 'Evaluador', true);
+  fillSelects();
+  $('f-turno').value = e.turno || ''; $('f-fecha').value = e.fecha || ''; $('f-unidad').value = e.unidad || '';
+  $('f-hor').value = e.horometro || ''; $('f-mp').value = e.mp || ''; $('f-mod').value = e.modalidad || '';
+  $('f-comp').value = e.compromiso || ''; $('f-reev').value = e.reeval || ''; $('f-obs').value = e.obsGeneral || '';
+  $('f-folio').textContent = e.folio; $('f-int').textContent = e.intento;
+  $('f-estado').textContent = locked ? (e._pendiente ? 'Cerrada · pendiente de envío' : 'Cerrada y enviada') : 'Borrador';
+  ['f-tec','f-turno','f-eva','f-fecha','f-unidad','f-hor','f-mp','f-mod','f-comp','f-reev','f-obs'].forEach(i => $(i).disabled = locked);
+  const showAll = $('g-all').checked;
+  $('e-qs').innerHTML = d.q.map((q, i) => `<div class="q${q[1] ? ' crit' : ''}" data-i="${i}">
+<div class="qh"><span class="qn">${i + 1}</span><div><div class="qt">${esc(q[2])}</div>
+<div class="tags">${q[0] ? `<span class="tag">${({T:'Teórica',P:'Práctica',C:'Caso'})[q[0]] || esc(q[0])}</span>` : ''}${q[1] ? '<span class="tag c">Crítica de seguridad</span>' : ''}<button class="tag" data-g="${i}">Guía</button></div></div></div>
+<div class="guide${showAll ? '' : ' hide'}" id="g${i}"><b>Respuesta esperada:</b> ${esc(q[3])}${q[4] ? `<div class="r">Ref.: ${esc(q[4])}</div>` : ''}</div>
+<div class="sc" role="group" aria-label="Nota pregunta ${i + 1}">${['0','1','2','3','4','P'].map(s => `<button data-s="${s}" aria-pressed="${e.notas[i] !== null && e.notas[i] !== undefined && String(e.notas[i]) === s}">${s}</button>`).join('')}</div>
+<textarea id="obs${i}" class="in" rows="2" placeholder="Evidencia / observación" ${locked ? 'disabled' : ''}>${esc(e.obs?.[i] || '')}</textarea></div>`).join('');
+  $('f-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === e.seguridad));
+  ['tec', 'eva'].forEach(k => {
+    const src = e[k === 'tec' ? 'firmaTec' : 'firmaEva'], img = $('img-' + k), pad = $('sig-' + k);
+    img.classList.toggle('hide', !src); pad.classList.toggle('hide', !!src || locked); if (src) img.src = src;
+  });
+  document.querySelectorAll('[data-clear]').forEach(b => b.classList.toggle('hide', locked));
+  $('b-close').classList.toggle('hide', locked); $('b-pdf').classList.toggle('hide', !locked); $('b-del').classList.toggle('hide', locked);
+  $('save-st').textContent = '';
+  if (locked && !e.firmaTec && e.tieneFirmas) loadFirmas(e);
+  updSum(); sizePads();
+}
+async function loadFirmas(e) {
+  try { const j = await api('firmas', { id: e._id }); if (j.firmas && cur && cur._id === e._id) { cur.firmaTec = j.firmas.tec; cur.firmaEva = j.firmas.eva; buildForm(); } }
+  catch { $('save-st').textContent = 'Las firmas se verán al haber conexión.'; }
+}
+function updSum() {
+  const c = calc(cur);
+  $('m-pts').textContent = c.pts; $('m-ev').textContent = c.evaluadas; $('m-br').textContent = c.brechas;
+  const r = $('m-res'); r.textContent = c.res; r.className = 'pill ' + resClass(c.res);
+  $('seg-auto').classList.toggle('hide', !c.autoNC);
+  if (c.autoNC) $('f-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'No conforme'));
+  const miss = [];
+  if (c.respondidas < 10) miss.push(`faltan ${10 - c.respondidas} notas (usa P si no hubo oportunidad)`);
+  if (!c.seg) miss.push('seguridad');
+  if (!cur.firmaTec) miss.push('firma del técnico');
+  if (!cur.firmaEva) miss.push('firma del evaluador');
+  if (!cur.tecnico || !cur.evaluador) miss.push('técnico y evaluador');
+  $('close-msg').textContent = cur.estado === 'cerrada' ? '' : miss.length ? 'Para cerrar falta: ' + miss.join(', ') + '.' : 'Lista para cerrar.';
+  $('b-close').disabled = miss.length > 0;
+}
+$('e-qs').addEventListener('click', ev => {
+  const g = ev.target.closest('[data-g]'); if (g) { $('g' + g.dataset.g).classList.toggle('hide'); return; }
+  const b = ev.target.closest('.sc button'); if (!b || cur.estado === 'cerrada') return;
+  const i = +b.closest('.q').dataset.i, s = b.dataset.s, val = s === 'P' ? 'P' : +s;
+  cur.notas[i] = cur.notas[i] === val ? null : val;
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', cur.notas[i] !== null && String(cur.notas[i]) === x.dataset.s));
+  touch();
+});
+$('e-qs').addEventListener('input', ev => { const t = ev.target; if (t.id?.startsWith('obs')) { cur.obs[+t.id.slice(3)] = t.value; touch(); } });
+$('g-all').addEventListener('change', () => document.querySelectorAll('.guide').forEach(g => g.classList.toggle('hide', !$('g-all').checked)));
+$('f-seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || cur.estado === 'cerrada') return; cur.seguridad = b.dataset.v; $('f-seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); touch(); });
+const bind = { 'f-turno': 'turno', 'f-eva': 'evaluador', 'f-fecha': 'fecha', 'f-unidad': 'unidad', 'f-hor': 'horometro', 'f-mp': 'mp', 'f-mod': 'modalidad', 'f-comp': 'compromiso', 'f-reev': 'reeval', 'f-obs': 'obsGeneral' };
+Object.entries(bind).forEach(([id, k]) => $(id).addEventListener('input', () => { cur[k] = $(id).value; touch(); }));
+$('f-tec').addEventListener('change', () => { cur.tecnico = $('f-tec').value; const t = tecs().get(cur.tecnico); if (t) { cur.turno = t.turno; $('f-turno').value = t.turno; } touch(); });
+
+/* ---------- firmas ---------- */
+const pads = {};
+function setupPad(k) {
+  const c = $('sig-' + k), ctx = c.getContext('2d'); let drawing = false, last = null, has = false;
+  pads[k] = { c, ctx, clear() { ctx.clearRect(0, 0, c.width, c.height); has = false; } };
+  const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.addEventListener('pointerdown', e => { if (!cur || cur.estado === 'cerrada') return; drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); e.preventDefault(); });
+  c.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.lineWidth = 2.6 * (devicePixelRatio || 1); ctx.lineCap = 'round'; ctx.strokeStyle = '#10223a'; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; has = true; });
+  const end = () => { if (!drawing) return; drawing = false; if (has) { cur[k === 'tec' ? 'firmaTec' : 'firmaEva'] = shrink(c); touch(); } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end); c.addEventListener('pointerleave', end);
+}
+function sizePads() { Object.values(pads).forEach(p => { const r = p.c.getBoundingClientRect(); if (!r.width) return; const w = Math.round(r.width * (devicePixelRatio || 1)), h = Math.round(r.height * (devicePixelRatio || 1)); if (p.c.width !== w) { p.c.width = w; p.c.height = h; } }); }
+function shrink(c) { const o = document.createElement('canvas'); o.width = 420; o.height = 140; const x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 420, 140); x.drawImage(c, 0, 0, 420, 140); return o.toDataURL('image/png'); }
+setupPad('tec'); setupPad('eva'); addEventListener('resize', sizePads);
+document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.clear; pads[k].clear(); cur[k === 'tec' ? 'firmaTec' : 'firmaEva'] = ''; $('img-' + k).classList.add('hide'); $('sig-' + k).classList.remove('hide'); sizePads(); touch(); }));
+
+/* ---------- cerrar y enviar ---------- */
+$('b-close').addEventListener('click', () => {
+  if ($('b-close').disabled) return;
+  const c = calc(cur), t = tecs().get(cur.tecnico) || {}, v = evas().get(cur.evaluador) || {}, d = evDef(cur);
+  cur.seguridad = c.seg; cur.estado = 'cerrada'; cur.cerrado = Date.now();
+  Object.assign(cur, { tecId: t.id, tecNombre: t.nombre, evaNombre: v.nombre, calc: { pts: c.pts, evaluadas: c.evaluadas, brechas: c.brechas, seg: c.seg, res: c.res },
+    preguntas: d.q.map(q => ({ t: q[0], c: q[1], q: q[2] })) });
+  const data = structuredClone(cur);
+  if (!LS.set('outbox', [...outbox.filter(o => o.data._id !== data._id), { type: 'evaluacion', data, ts: Date.now() }])) { cur.estado = 'borrador'; return; }
+  outbox = LS.get('outbox', outbox);
+  delete drafts[cur._id]; LS.set('drafts', drafts);
+  cur._pendiente = true; buildForm(); toast('Evaluación cerrada: ' + c.res + '. Enviando…'); sync();
+});
+$('b-del').addEventListener('click', () => {
+  if (!confirmTwice($('b-del'), 'Eliminar borrador')) return;
+  delete drafts[cur._id]; LS.set('drafts', drafts); cur = null; toast('Borrador eliminado'); location.hash = 'inicio';
+});
+function confirmTwice(btn, label) { if (Date.now() - (btn._arm || 0) > 4000) { btn._arm = Date.now(); btn.textContent = 'Toca otra vez para confirmar'; setTimeout(() => btn.textContent = label, 4000); return false; } btn._arm = 0; btn.textContent = label; return true; }
+
+/* ---------- descargas ---------- */
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+$('b-pdf').addEventListener('click', () => pdfFor(cur));
+function pdfFor(e) {
+  if (!window.jspdf) { toast('El generador de PDF aún no carga'); return; }
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const d = evDef(e), c = calc(e), t = tecs().get(e.tecnico) || { nombre: e.tecNombre, id: e.tecId }, v = evas().get(e.evaluador) || { nombre: e.evaNombre };
+  doc.setFillColor(16, 34, 58); doc.rect(0, 0, 210, 24, 'F'); doc.setTextColor(255);
+  doc.setFontSize(9); doc.text(`${APP_NOMBRE} · ${cache.config.FAENA || ''} · ${e.equipo} · Nivel ${e.nivel} · Folio ${e.folio}`, 12, 8);
+  doc.setFontSize(14); doc.text(`${e.ev} | ${e.evNombre}`, 12, 17); doc.setTextColor(16, 34, 58);
+  const info = [['Técnico', `${t.nombre || ''} (ID ${t.id || ''})`, 'Evaluador', v.nombre || ''], ['Turno', e.turno || '', 'Fecha', fmtD(e.fecha)], ['Equipo / N°', e.unidad || '', 'Horómetro', e.horometro || ''], ['MP', e.mp || '', 'Modalidad', e.modalidad || ''], ['Intento', String(e.intento), 'Estado', e.estado === 'cerrada' ? 'Cerrada' : 'Borrador']];
+  doc.autoTable({ startY: 28, body: info, theme: 'plain', styles: { fontSize: 9, cellPadding: 1.2 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 25 }, 2: { fontStyle: 'bold', cellWidth: 25 } } });
+  doc.autoTable({ startY: doc.lastAutoTable.finalY + 3, head: [['N°', 'Pregunta / demostración', 'Tipo', 'Nota', 'Evidencia / observación']],
+    body: d.q.map((q, i) => [i + 1, q[2] + (q[1] ? '  [CRÍTICA]' : ''), q[0] || '', e.notas[i] ?? '', e.obs?.[i] || '']),
+    styles: { fontSize: 8.5, cellPadding: 1.8, valign: 'top' }, headStyles: { fillColor: [16, 34, 58] },
+    columnStyles: { 0: { cellWidth: 9 }, 1: { cellWidth: 82 }, 2: { cellWidth: 11 }, 3: { cellWidth: 12, halign: 'center', fontStyle: 'bold' } } });
+  let y = doc.lastAutoTable.finalY + 5;
+  doc.autoTable({ startY: y, body: [['Puntaje', `${c.pts} / 40 (${c.pct}%)`, 'Evaluadas', `${c.evaluadas} / 10`], ['Seguridad', c.seg || '', 'Resultado', c.res], ['Brechas (nota ≤ 2)', String(c.brechas), 'Reevaluación', fmtD(e.reeval)], ['Brecha / compromiso', { content: e.compromiso || '', colSpan: 3 }], ['Observación general', { content: e.obsGeneral || '', colSpan: 3 }]],
+    theme: 'grid', styles: { fontSize: 9, cellPadding: 1.8 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 38 }, 2: { fontStyle: 'bold', cellWidth: 30 } } });
+  y = doc.lastAutoTable.finalY + 6; if (y > 240) { doc.addPage(); y = 20; }
+  doc.setFontSize(9); doc.text('Firma técnico', 20, y); doc.text('Firma evaluador', 115, y);
+  if (e.firmaTec) doc.addImage(e.firmaTec, 'PNG', 15, y + 2, 75, 25); if (e.firmaEva) doc.addImage(e.firmaEva, 'PNG', 110, y + 2, 75, 25);
+  doc.line(15, y + 29, 90, y + 29); doc.line(110, y + 29, 185, y + 29); doc.text(t.nombre || '', 15, y + 34); doc.text(v.nombre || '', 110, y + 34);
+  doc.setFontSize(7); doc.setTextColor(120); doc.text(`Escala 0–4 · Aprobación ${UMBRAL()}/40 y seguridad conforme · App v${APP_VERSION}`, 12, 290);
+  download(doc.output('blob'), `FyM_${e.folio}.pdf`.replace(/[^\w.\- ]/g, '_'));
+}
+function excel(evs, name) {
+  if (!window.XLSX) { toast('El generador de Excel aún no carga'); return; }
+  const T = tecs(), V = evas(), reg = [], det = [];
+  evs.forEach(e => {
+    const t = T.get(e.tecnico) || { id: e.tecId, nombre: e.tecNombre }, c = calc(e), d = evDef(e);
+    const r = { Folio: e.folio, Fecha: e.fecha, 'ID técnico': t.id, Nombre: t.nombre, Turno: e.turno, Evaluador: V.get(e.evaluador)?.nombre || e.evaNombre, Modelo: e.equipo, 'Código EV': e.ev, Nivel: +e.nivel, Evaluación: e.evNombre, Equipo: e.unidad, Horómetro: e.horometro, Intento: e.intento, Modalidad: e.modalidad, MP: e.mp };
+    for (let i = 0; i < 10; i++) r['P' + (i + 1)] = e.notas[i] ?? '';
+    Object.assign(r, { Seguridad: c.seg, 'Puntaje /40': c.pts, 'Preg. evaluadas': c.evaluadas, '% logro': c.pts / 40, Resultado: c.res, 'N° brechas': c.brechas, 'Fecha reevaluación': e.reeval, 'Brecha / compromiso': e.compromiso, 'Observación general': e.obsGeneral, Enviada: e._pendiente ? 'No' : 'Sí' });
+    reg.push(r);
+    d?.q.forEach((q, i) => det.push({ Folio: e.folio, Fecha: e.fecha, 'ID técnico': t.id, Nombre: t.nombre, Turno: e.turno, Modelo: e.equipo, 'Código EV': e.ev, Clave: `${e.ev}-P${String(i + 1).padStart(2, '0')}`, Tipo: q[0], Crítica: q[1] ? 'Sí' : '', Pregunta: q[2], Nota: e.notas[i] ?? '', Brecha: typeof e.notas[i] === 'number' && e.notas[i] <= 2 ? 'Sí' : '', Observación: e.obs?.[i] || '' }));
+  });
+  const tecRows = [...T.values()].map(t => ({ ID: t.id, Nombre: t.nombre, Turno: t.turno, Especialidad: t.esp, 'Equipo principal': t.eq, 'Nivel objetivo': t.niv, Activo: t.activo === false ? 'No' : 'Sí' }));
+  const wb = XLSX.utils.book_new();
+  [['Registro', reg], ['Detalle', det], ['Técnicos', tecRows]].forEach(([n, rows]) => { const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{}]); XLSX.utils.book_append_sheet(wb, ws, n); });
+  download(new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name);
+}
+$('a-backup').addEventListener('click', () => excel(allEvals().filter(e => e.estado === 'cerrada'), `Respaldo_FyM_${today()}.xlsx`));
+$('x-go').addEventListener('click', () => { const rows = histRows().map(x => x.e); if (!rows.length) { $('x-st').textContent = 'No hay evaluaciones con esos filtros.'; return; } excel(rows, `Evaluaciones_FyM_${today()}.xlsx`); $('x-st').textContent = `${rows.length} evaluaciones.`; });
+
+/* ---------- dashboard ---------- */
+const CUM = { 1: 4, 2: 9, 3: 16, 4: 21, 5: 25 };
+['d-eq', 'd-from', 'd-to'].forEach(i => $(i).addEventListener('input', () => { LS.set('deq', $('d-eq').value); renderDash(); }));
+const pctf = x => x == null || isNaN(x) ? '—' : Math.round(x * 100) + '%';
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function renderDash() {
+  if (!BANK) return;
+  const eq = $('d-eq').value, fr = $('d-from').value, to = $('d-to').value, T0 = TURNOS();
+  $('d-title').textContent = (eq || 'Toda la flota') + ': avance y brechas por turno';
+  const closed = allEvals().filter(e => e.estado === 'cerrada' && (!eq || e.equipo === eq) && (!fr || e.fecha >= fr) && (!to || e.fecha <= to)).map(e => ({ e, c: calc(e) }));
+  const key = e => e.tecnico + '|' + e.equipo + '|' + e.ev, last = new Map(), first = new Map();
+  closed.forEach(x => { const k = key(x.e), l = last.get(k), f = first.get(k); if (!l || x.e.intento > l.e.intento || (x.e.intento === l.e.intento && (x.e.cerrado || 0) > (l.e.cerrado || 0))) last.set(k, x); if (!f || x.e.intento < f.e.intento) first.set(k, x); });
+  const vig = [...last.values()], fir = [...first.values()];
+  const TT = [...tecs().values()].filter(t => t.activo !== false && (!eq || t.eq === eq));
+  const T = T0.filter(t => TT.some(x => x.turno === t) || closed.some(x => x.e.turno === t)); if (!T.length) T.push(...T0);
+  $('d-leg').innerHTML = T.map((t, i) => `<span><b style="background:${COLORS[i % 6]}"></b>${esc(t)}</span>`).join('');
+  const by = (arr, t) => t ? arr.filter(x => x.e.turno === t) : arr;
+  const K = t => { const tt = t ? TT.filter(x => x.turno === t) : TT, v = by(vig, t), f = by(fir, t); const prog = tt.reduce((a, x) => a + (CUM[x.niv || 3] || 0), 0), apr = v.filter(x => x.c.res === 'Aprobado').length, det = f.reduce((a, x) => a + x.c.brechas, 0), ab = v.reduce((a, x) => a + x.c.brechas, 0);
+    return { tec: tt.length, prog, rend: v.length, apr, av: prog ? Math.min(1, apr / prog) : null, tasa: v.length ? apr / v.length : null, logro: avg(v.map(x => x.c.pts / 40)), nc: v.filter(x => x.c.seg === 'No conforme').length, det, ab, cer: Math.max(0, det - ab), cierre: det ? Math.max(0, det - ab) / det : null }; };
+  const k = Object.fromEntries([...T.map(t => [t, K(t)]), ['_', K('')]]);
+  const kp = [['Técnicos', 'tec'], ['EV rendidas (último intento)', 'rend'], ['EV aprobadas', 'apr'], ['Avance del programa', 'av', 1], ['Tasa de aprobación', 'tasa', 1], ['% de logro', 'logro', 1], ['Seguridad No conforme', 'nc'], ['Brechas abiertas', 'ab'], ['% cierre de brechas', 'cierre', 1]];
+  $('d-kpi').innerHTML = kp.map(([l, f, p]) => `<div class="kc"><div class="l">${l}</div><div class="v">${T.map((t, i) => `<span style="color:${COLORS[i % 6]}">${p ? pctf(k[t][f]) : k[t][f]}</span>`).join('')}<span>${p ? pctf(k._[f]) : k._[f]}<small>total</small></span></div></div>`).join('');
+  const multi = (label, vals, txt) => `<div class="br"><span>${esc(label)}</span><div class="bt">${vals.map((v, i) => `<i style="width:${Math.round(Math.max(0, Math.min(1, v || 0)) * 100)}%;background:${COLORS[i % 6]}"></i><em>${esc(T[i])} ${txt[i]}</em>`).join('')}</div></div>`;
+  $('d-av').innerHTML = multi('Avance', T.map(t => k[t].av), T.map(t => `${pctf(k[t].av)} · ${k[t].apr} de ${k[t].prog}`)) + multi('Aprobación', T.map(t => k[t].tasa), T.map(t => pctf(k[t].tasa))) + multi('% logro', T.map(t => k[t].logro), T.map(t => pctf(k[t].logro)));
+  $('d-niv').innerHTML = [1, 2, 3, 4, 5].map(n => { const vs = T.map(t => avg(by(vig, t).filter(x => +x.e.nivel === n).map(x => x.c.pts / 40))); return multi('Nivel ' + n, vs, vs.map(pctf)); }).join('');
+  const mx = Math.max(1, ...T.map(t => k[t].det));
+  $('d-br').innerHTML = [['Detectadas', 'det'], ['Abiertas', 'ab'], ['Cerradas', 'cer']].map(([l, f]) => multi(l, T.map(t => k[t][f] / mx), T.map(t => k[t][f]))).join('') + `<p class="small mute" style="margin:0">% de cierre: ${T.map(t => t + ' ' + pctf(k[t].cierre)).join(' · ')}</p>`;
+  const certOf = t => { const e0 = eq || t.eq; if (!e0 || !BANK[e0]) return 'Sin nivel'; let lvl = 0; for (let n = 1; n <= 5; n++) { if (BANK[e0][n].e.every(x => last.get(t._id + '|' + e0 + '|' + x.c)?.c.res === 'Aprobado')) lvl = n; else break; } return lvl ? 'N' + lvl : 'Sin nivel'; };
+  const certs = TT.map(t => ({ t, cert: certOf(t) })), tot = Math.max(1, ...T.map(t => certs.filter(x => x.t.turno === t).length));
+  $('d-cert').innerHTML = ['Sin nivel', 'N1', 'N2', 'N3', 'N4', 'N5'].map(l => { const vs = T.map(t => certs.filter(x => x.cert === l && x.t.turno === t).length); return multi(l, vs.map(v => v / tot), vs); }).join('');
+  const now = new Date(), months = []; for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')); }
+  const mn = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const mc = months.map(m => T.map(t => by(closed, t).filter(x => String(x.e.fecha || '').slice(0, 7) === m).length)), mmax = Math.max(1, ...mc.flat());
+  $('d-mes').innerHTML = months.map((m, i) => multi(mn[+m.slice(5) - 1] + ' ' + m.slice(2, 4), mc[i].map(v => v / mmax), mc[i])).join('');
+  const qmap = new Map();
+  vig.forEach(({ e }) => { const d = evDef(e); e.notas.forEach((n, i) => { if (typeof n === 'number' && n <= 2) { const kk = e.equipo + '|' + e.ev + '|' + i; const o = qmap.get(kk) || { txt: (eq ? '' : e.equipo + ' · ') + e.ev + ' P' + (i + 1) + ': ' + (d?.q[i]?.[2] || ''), n: {} }; o.n[e.turno] = (o.n[e.turno] || 0) + 1; qmap.set(kk, o); } }); });
+  const sum = o => Object.values(o.n).reduce((a, b) => a + b, 0);
+  $('d-top-h').innerHTML = `<tr><th>Pregunta</th>${T.map(t => `<th>${esc(t)}</th>`).join('')}</tr>`;
+  $('d-top').innerHTML = [...qmap.values()].sort((a, b) => sum(b) - sum(a)).slice(0, 10).map(o => `<tr><td>${esc(o.txt)}</td>${T.map(t => `<td data-l="${esc(t)}">${o.n[t] || 0}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${T.length + 1}" class="mute">Sin brechas abiertas.</td></tr>`;
+  $('d-heat-n').textContent = eq ? 'Último intento por técnico.' : 'Elige un equipo para ver sus 25 evaluaciones.';
+  $('d-heat-h').innerHTML = `<tr><th>Evaluación</th>${T.map(t => `<th>${esc(t)}</th>`).join('')}</tr>`;
+  const col = p => p == null ? '' : `background:${p >= .8 ? '#d3f0de' : p >= .65 ? '#fff1c9' : '#fbd5cf'}`;
+  $('d-heat').innerHTML = eq ? [1, 2, 3, 4, 5].flatMap(n => BANK[eq][n].e.map(d => `<tr><td>${esc(d.c)} ${esc(d.n)}</td>${T.map(t => { const p = avg(by(vig, t).filter(x => x.e.ev === d.c).map(x => x.c.pts / 40)); return `<td style="${col(p)}">${pctf(p)}</td>`; }).join('')}</tr>`)).join('') : '';
+  $('d-tec').innerHTML = certs.sort((a, b) => String(a.t.turno).localeCompare(b.t.turno) || a.t.nombre.localeCompare(b.t.nombre)).map(({ t, cert }) => { const v = vig.filter(x => x.e.tecnico === t._id), apr = v.filter(x => x.c.res === 'Aprobado').length;
+    return `<tr><td>${esc(t.nombre)}</td><td>${esc(t.turno)}</td><td>${esc(t.eq || '—')}</td><td>${esc(t.niv || 3)}</td><td>${apr} / ${CUM[t.niv || 3]}</td><td>${pctf(avg(v.map(x => x.c.pts / 40)))}</td><td>${v.reduce((s, x) => s + x.c.brechas, 0)}</td><td>${esc(cert)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mute">Sin técnicos para este filtro.</td></tr>';
+}
+
+/* ---------- historial ---------- */
+['h-q', 'h-eq', 'h-tu', 'h-st'].forEach(i => $(i).addEventListener('input', renderHist));
+function histRows() {
+  const q = $('h-q').value.toLowerCase(), eq = $('h-eq').value, tu = $('h-tu').value, st = $('h-st').value, T = tecs();
+  return allEvals().filter(e => e.estado === 'cerrada').map(e => ({ e, t: T.get(e.tecnico) || { nombre: e.tecNombre, id: e.tecId }, c: calc(e) }))
+    .filter(({ e, t, c }) => (!eq || e.equipo === eq) && (!tu || e.turno === tu) && (!st || (st === 'envio' ? e._pendiente : c.res === st)) && (!q || [t.nombre, t.id, e.folio, e.ev, e.evNombre, e.equipo].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => String(b.e.fecha).localeCompare(String(a.e.fecha)) || (b.e.cerrado || 0) - (a.e.cerrado || 0));
+}
+function renderHist() {
+  const arr = histRows();
+  $('h-body').innerHTML = arr.slice(0, 300).map(({ e, t, c }) => `<tr data-open="${esc(e._id)}"><td>${esc(fmtD(e.fecha))}</td><td>${esc(t.nombre || '—')}</td><td>${esc(e.turno)}</td><td>${esc(e.equipo)}</td><td>${esc(e.ev)} ${esc(e.evNombre)}</td><td>${esc(e.intento)}</td><td>${c.pts}/40</td><td>${esc(c.seg || '—')}</td><td><span class="pill ${resClass(c.res)}">${esc(c.res)}</span>${e._pendiente ? ' <span class="pill warn">sin enviar</span>' : ''}</td></tr>`).join('') || '<tr><td colspan="9" class="mute">Sin evaluaciones con estos filtros.</td></tr>';
+  $('h-count').textContent = `${arr.length} evaluaciones` + (arr.length > 300 ? ' (se muestran 300; usa los filtros)' : '');
+}
+
+/* ---------- técnicos ---------- */
+let editTec = null;
+function renderTec() {
+  const f = $('t-filter').value.toLowerCase(), ft = $('t-ftu').value, cnt = {};
+  allEvals().forEach(e => { if (e.estado === 'cerrada') cnt[e.tecnico] = (cnt[e.tecnico] || 0) + 1; });
+  const arr = [...tecs().values()].filter(t => (!f || (t.nombre + ' ' + t.id).toLowerCase().includes(f)) && (!ft || t.turno === ft)).sort((a, b) => String(a.turno).localeCompare(b.turno) || a.nombre.localeCompare(b.nombre));
+  $('t-body').innerHTML = arr.map(t => `<tr data-tec="${esc(t._id)}"${t.activo === false ? ' style="opacity:.5"' : ''}><td>${esc(t.id)}</td><td>${esc(t.nombre)}${t.activo === false ? ' (baja)' : ''}</td><td>${esc(t.turno)}</td><td>${esc(t.esp)}</td><td>${esc(t.eq || '')}</td><td>${esc(t.niv || '')}</td><td>${cnt[t._id] || 0}</td></tr>`).join('') || '<tr><td colspan="7" class="mute">Sin técnicos.</td></tr>';
+  $('v-list').innerHTML = [...evas().values()].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(v => `<div class="item"><span><span class="t">${esc(v.nombre)}</span> <span class="small mute">${esc(v.cargo || '')} ${esc(v.turno || '')}</span></span><button class="btn small dan" data-delv="${esc(v._id)}">Quitar</button></div>`).join('') || '<p class="mute small">Aún no hay evaluadores.</p>';
+}
+['t-filter', 't-ftu'].forEach(i => $(i).addEventListener('input', renderTec));
+$('t-body').addEventListener('click', ev => { const r = ev.target.closest('[data-tec]'); if (!r) return; const t = tecs().get(r.dataset.tec); editTec = t._id; $('t-id').value = t.id; $('t-nom').value = t.nombre; $('t-tu').value = t.turno; $('t-esp').value = t.esp || 'Mecánico'; $('t-eq').value = t.eq || ''; $('t-niv').value = t.niv || 3; $('t-act').value = t.activo === false ? '0' : '1'; $('t-add').textContent = 'Actualizar técnico'; $('t-nom').focus(); });
+$('t-new').addEventListener('click', () => { editTec = null; ['t-id', 't-nom'].forEach(i => $(i).value = ''); $('t-act').value = '1'; $('t-add').textContent = 'Guardar técnico'; });
+$('t-add').addEventListener('click', () => {
+  const t = { _id: editTec || uid(), id: $('t-id').value.trim(), nombre: $('t-nom').value.trim(), turno: $('t-tu').value, esp: $('t-esp').value, eq: $('t-eq').value, niv: +$('t-niv').value, activo: $('t-act').value === '1' };
+  if (!t.nombre || !t.id) { toast('Completa ID y nombre'); return; }
+  if ([...tecs().values()].some(x => x.id === t.id && x._id !== t._id)) { toast('Ya existe un técnico con ese ID'); return; }
+  queue('tecnico', t); toast('Técnico guardado'); $('t-new').click(); refresh();
+});
+$('t-bulk-go').addEventListener('click', () => {
+  const T = TURNOS(), eqs = Object.keys(BANK), ids = new Set([...tecs().values()].map(x => x.id)); let n = 0;
+  $('t-bulk').value.split(/\r?\n/).map(l => l.split(/[;\t]/).map(s => s.trim())).filter(p => p[0] && p[1]).forEach(p => {
+    if (ids.has(p[0])) return;
+    const tu = T.find(x => x.toLowerCase() === (p[2] || '').toLowerCase()) || T[0];
+    const eq = eqs.find(k => k.toLowerCase() === (p[4] || '').toLowerCase()) || '';
+    outbox.push({ type: 'tecnico', data: { _id: uid(), id: p[0], nombre: p[1], turno: tu, esp: p[3] || 'Mecánico', eq, niv: Math.min(5, Math.max(1, +p[5] || 3)), activo: true }, ts: Date.now() }); ids.add(p[0]); n++;
+  });
+  LS.set('outbox', outbox); $('t-bulk').value = ''; toast(`${n} técnicos agregados`); refresh(); sync();
+});
+$('v-add').addEventListener('click', () => { const v = { _id: uid(), nombre: $('v-nom').value.trim(), cargo: $('v-car').value.trim(), turno: $('v-tu').value, activo: true }; if (!v.nombre) { toast('Escribe el nombre'); return; } queue('evaluador', v); $('v-nom').value = ''; $('v-car').value = ''; toast('Evaluador agregado'); refresh(); });
+$('v-list').addEventListener('click', ev => { const b = ev.target.closest('[data-delv]'); if (!b) return; const v = evas().get(b.dataset.delv); if (v) { queue('evaluador', { ...v, activo: false }); refresh(); } });
+
+/* ---------- ajustes ---------- */
+$('a-url').value = settings.url; $('a-pin').value = settings.pin; $('a-dev').value = settings.dev;
+$('a-save').addEventListener('click', async () => {
+  settings = { ...settings, url: $('a-url').value.trim(), pin: $('a-pin').value.trim(), dev: $('a-dev').value.trim() }; LS.set('settings', settings);
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(settings.url)) { $('a-st').textContent = 'La URL debe empezar con https://script.google.com/'; return; }
+  $('a-st').textContent = 'Probando…';
+  try { await api('datos'); $('a-st').textContent = 'Conexión correcta.'; sync(true); } catch (err) { $('a-st').textContent = 'No se pudo conectar: ' + err.message; }
+});
+$('a-filtro').addEventListener('change', () => { settings.filtro = $('a-filtro').value; LS.set('settings', settings); refresh(); });
+$('a-sync').addEventListener('click', () => sync(true));
+
+/* ---------- arranque ---------- */
+addEventListener('online', () => sync()); setInterval(() => { if (outbox.length || Date.now() - cache.ts > 300000) sync(); }, 120000);
+(async () => {
+  try { BANK = await (await fetch('bank.json')).json(); } catch { toast('No se pudo cargar el banco de preguntas'); return; }
+  refresh(); route();
+  if (settings.url) sync(); else { status(); location.hash = location.hash || '#ajustes'; }
+})();
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { const b = $('banner'); b.className = 'on'; b.style.background = '#1d6fa5'; b.innerHTML = 'Hay una versión nueva de la app. <button class="btn" id="upd" style="margin-inline-start:8px;min-height:36px">Actualizar</button>'; $('upd').onclick = () => { w.postMessage('skip'); }; } }); });
+  });
+  let reloaded = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; if (cur) saveDraft(); location.reload(); } });
+}
+}
+</script>
+</body>
+</html>
